@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ТВ Эфир</title>
+    <link rel="icon" href="data:,">
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body, html { 
+            margin: 0; padding: 0; 
+            width: 100%; height: 100%; 
+            background: #000; 
+            overflow: hidden; 
+            display: flex; justify-content: center; align-items: center; 
+            font-family: Arial, sans-serif; 
+        }
+        .tv { 
+            position: relative; 
+            width: 100%; 
+            max-width: 177.78vh; 
+            aspect-ratio: 16 / 9; 
+            background: #000; 
+            cursor: pointer;
+        }
+        video { 
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%; 
+            object-fit: contain; 
+            pointer-events: none; 
+            background: #000;
+        }
+        #logo { 
+            position: absolute; 
+            top: 4%; right: 4%; 
+            width: 24%; 
+            z-index: 10; 
+            display: none; 
+            pointer-events: none; 
+        }
+        #bg { 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background-size: contain; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            z-index: 5; 
+            display: none; 
+        }
+        #promo-box { 
+            position: absolute; 
+            bottom: 8%; left: 5%; 
+            width: 45%; max-width: 450px; 
+            aspect-ratio: 16 / 4.5; 
+            z-index: 15; 
+            display: none; 
+            opacity: 0; 
+            transition: opacity 0.5s; 
+            pointer-events: none; 
+        }
+        #promo-box.show { display: block; opacity: 1; }
+        #promo-img { 
+            width: 100%; height: 100%; 
+            object-fit: contain; 
+            mix-blend-mode: screen; 
+        }
+        #promo-title { 
+            position: absolute; 
+            top: 50%; transform: translateY(-50%); 
+            left: 35%; right: 6%; 
+            color: #fff; 
+            font-size: 1.6vw; 
+            font-weight: bold; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            text-shadow: 1px 1px 2px #000; 
+        }
+        @media (min-width: 900px) { #promo-title { font-size: 18px; } }
+    </style>
+</head>
+<body>
+    <div class="tv" id="box">
+        <img id="logo" src="" alt="" referrerpolicy="no-referrer">
+        <div id="bg"></div>
+        <video id="vid1" autoplay playsinline referrerpolicy="no-referrer" style="display:none; z-index:2;"></video>
+        <video id="vid2" playsinline preload="auto" referrerpolicy="no-referrer" style="display:none; z-index:1;"></video>
+        <div id="promo-box">
+            <img id="promo-img" src="" alt="" referrerpolicy="no-referrer">
+            <div id="promo-title"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
