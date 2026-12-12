@@ -19,7 +19,6 @@ var lastLogo = "";
 var lastGif = "";
 var lastPromo = "";
 
-// Функция переключения полноэкранного режима
 function toggleFullscreen() {
     if (!document.fullscreenElement && !document.webkitFullscreenElement) {
         if (box.requestFullscreen) {
@@ -43,9 +42,7 @@ fsBtn.onclick = function(e) {
     toggleFullscreen();
 };
 
-box.ondblclick = function() {
-    toggleFullscreen();
-};
+box.ondblclick = function() { toggleFullscreen(); };
 
 box.onclick = function() {
     userUnmuted = true;
@@ -57,19 +54,13 @@ box.onclick = function() {
 };
 
 document.addEventListener('keydown', function(e) {
-    if (e.code === 'Space' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
-        e.preventDefault();
-    }
+    if (e.code === 'Space' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') e.preventDefault();
 });
-document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-});
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
 function setupGuard(v) {
     v.onpause = function() {
-        if (v === activeVid && curUrl !== "" && v.style.display !== 'none') {
-            v.play().catch(function() {});
-        }
+        if (v === activeVid && curUrl !== "" && v.style.display !== 'none') v.play().catch(function() {});
     };
 }
 setupGuard(vid1);
@@ -92,10 +83,7 @@ function getCellVal(cell) {
     if (cell.v !== null && cell.v !== undefined) {
         var s = String(cell.v).trim();
         var m = s.match(/Date\(\d+,\d+,\d+,(\d+),(\d+),(\d+)\)/);
-        if (m) {
-            m.shift();
-            return m.join(':');
-        }
+        if (m) { m.shift(); return m.join(':'); }
         return s;
     }
     return "";
@@ -113,11 +101,7 @@ function toSec(t) {
 
 function applyOffset(v, offsetSec) {
     if (offsetSec > 2) {
-        setTimeout(function() {
-            if (v.readyState >= 2) {
-                v.currentTime = offsetSec;
-            }
-        }, 1200);
+        setTimeout(function() { if (v.readyState >= 2) v.currentTime = offsetSec; }, 1200);
     }
 }
 
@@ -129,9 +113,7 @@ function playOnActive(directUrl, offsetSec) {
         applyOffset(activeVid, offsetSec);
     }).catch(function() {
         activeVid.muted = true;
-        activeVid.play().then(function() {
-            applyOffset(activeVid, offsetSec);
-        });
+        activeVid.play().then(function() { applyOffset(activeVid, offsetSec); });
     });
 }
 
@@ -143,13 +125,8 @@ function switchToPreloaded(offsetSec) {
     activeVid.style.zIndex = "2";
     activeVid.style.display = "block";
     activeVid.muted = !userUnmuted;
-    if (offsetSec > 1 && activeVid.readyState >= 2) {
-        activeVid.currentTime = offsetSec;
-    }
-    activeVid.play().catch(function() {
-        activeVid.muted = true;
-        activeVid.play();
-    });
+    if (offsetSec > 1 && activeVid.readyState >= 2) activeVid.currentTime = offsetSec;
+    activeVid.play().catch(function() { activeVid.muted = true; activeVid.play(); });
 
     standbyVid.pause();
     standbyVid.style.zIndex = "1";
@@ -221,11 +198,7 @@ window.google.visualization.Query = {
                         var nu = getCellVal(nc.shift());
                         var nd = toSec(getCellVal(nc.shift()));
                         if (nt || nu) {
-                            nextProgram = { 
-                                title: nt || "Технический перерыв", 
-                                url: nu,
-                                duration: nd > 0 ? nd : 0
-                            };
+                            nextProgram = { title: nt || "Технический перерыв", url: nu, duration: nd > 0 ? nd : 0 };
                         }
                     }
                     break;
@@ -249,11 +222,8 @@ window.google.visualization.Query = {
                 }
 
                 var preloadLeadTime = 20;
-                if (nextProgram && nextProgram.duration > 1800) {
-                    preloadLeadTime = 90;
-                } else if (nextProgram && nextProgram.duration > 300) {
-                    preloadLeadTime = 45;
-                }
+                if (nextProgram && nextProgram.duration > 1800) preloadLeadTime = 90;
+                else if (nextProgram && nextProgram.duration > 300) preloadLeadTime = 45;
 
                 if (found.remaining <= preloadLeadTime && nextProgram && nextProgram.url && preloadedRawUrl !== nextProgram.url) {
                     preloadedRawUrl = nextProgram.url;
@@ -282,17 +252,16 @@ window.google.visualization.Query = {
                 promoBox.style.display = 'none';
                 bg.style.display = 'block';
             }
-} catch (err) {
-console.error(err);
-}
-}
+        } catch (err) { console.error(err); }
+    }
 };
+
 function loadSheet(sheetName, reqId, scriptId) {
-var old = document.getElementById(scriptId);
-if (old) old.remove();
-var s = document.createElement('script');
-s.id = scriptId;
-var host = "https://docs." + "google" + ".com/spreadsheets/d/";
+    var old = document.getElementById(scriptId);
+    if (old) old.remove();
+    var s = document.createElement('script');
+    s.id = scriptId;
+    var host = "https://docs." + "google" + ".com/spreadsheets/d/";
 s.src = host + SHEET_ID + "/gviz/tq?headers=0&tqx=reqId:" + reqId + "&sheet=" + encodeURIComponent(sheetName) + "&t=" + Date.now();
 document.body.appendChild(s);
 }
