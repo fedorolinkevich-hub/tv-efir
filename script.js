@@ -1,4 +1,6 @@
 var SHEET_ID = "1VPGJCosjRS3_rngAQCzzvHm6IC87uPhPlBoyvPhuXQI";
+var box = document.getElementById('box');
+var fsBtn = document.getElementById('fs-btn');
 var vid1 = document.getElementById('vid1');
 var vid2 = document.getElementById('vid2');
 var logo = document.getElementById('logo');
@@ -17,7 +19,35 @@ var lastLogo = "";
 var lastGif = "";
 var lastPromo = "";
 
-document.getElementById('box').onclick = function() {
+// Функция переключения полноэкранного режима
+function toggleFullscreen() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (box.requestFullscreen) {
+            box.requestFullscreen().catch(function() {});
+        } else if (box.webkitRequestFullscreen) {
+            box.webkitRequestFullscreen();
+        }
+    } else {
+        if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function() {});
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        }
+    }
+}
+
+fsBtn.onclick = function(e) {
+    e.stopPropagation();
+    userUnmuted = true;
+    activeVid.muted = false;
+    toggleFullscreen();
+};
+
+box.ondblclick = function() {
+    toggleFullscreen();
+};
+
+box.onclick = function() {
     userUnmuted = true;
     activeVid.muted = false;
     standbyVid.muted = false;
@@ -218,12 +248,11 @@ window.google.visualization.Query = {
                     activeVid.currentTime = found.offset;
                 }
 
-                // Умный расчёт времени старта подкачки по длительности следующего видео
                 var preloadLeadTime = 20;
                 if (nextProgram && nextProgram.duration > 1800) {
-                    preloadLeadTime = 90; // Длиннее 30 мин -> качаем за 1.5 минуты
+                    preloadLeadTime = 90;
                 } else if (nextProgram && nextProgram.duration > 300) {
-                    preloadLeadTime = 45; // От 5 до 30 мин -> качаем за 45 секунд
+                    preloadLeadTime = 45;
                 }
 
                 if (found.remaining <= preloadLeadTime && nextProgram && nextProgram.url && preloadedRawUrl !== nextProgram.url) {
@@ -234,7 +263,6 @@ window.google.visualization.Query = {
                     standbyVid.load();
                 }
 
-                // Плашка "Далее" за 60 секунд до конца
                 if (found.remaining <= 60 && lastPromo) {
                     promoTitle.innerText = nextProgram ? nextProgram.title : "Технический перерыв";
                     promoBox.style.display = 'block';
@@ -254,24 +282,22 @@ window.google.visualization.Query = {
                 promoBox.style.display = 'none';
                 bg.style.display = 'block';
             }
-        } catch (err) {
-            console.error(err);
-        }
-    }
-};
-
-function loadSheet(sheetName, reqId, scriptId) {
-    var old = document.getElementById(scriptId);
-    if (old) old.remove();
-    var s = document.createElement('script');
-    s.id = scriptId;
-    var host = "https://docs." + "google" + ".com/spreadsheets/d/";
-    s.src = host + SHEET_ID + "/gviz/tq?headers=0&tqx=reqId:" + reqId + "&sheet=" + encodeURIComponent(sheetName) + "&t=" + Date.now();
-    document.body.appendChild(s);
+} catch (err) {
+console.error(err);
 }
-
+}
+};
+function loadSheet(sheetName, reqId, scriptId) {
+var old = document.getElementById(scriptId);
+if (old) old.remove();
+var s = document.createElement('script');
+s.id = scriptId;
+var host = "https://docs." + "google" + ".com/spreadsheets/d/";
+s.src = host + SHEET_ID + "/gviz/tq?headers=0&tqx=reqId:" + reqId + "&sheet=" + encodeURIComponent(sheetName) + "&t=" + Date.now();
+document.body.appendChild(s);
+}
 function sync() {
-    loadSheet("Настройки", "1", "s-set");
+loadSheet("Настройки", "1", "s-set");
 setTimeout(function() { loadSheet("Эфир", "0", "s-air"); }, 250);
 }
 sync();
