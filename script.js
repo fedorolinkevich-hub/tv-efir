@@ -20,6 +20,18 @@ var lastGif = "";
 var lastPromo = "";
 
 function toggleFullscreen() {
+    var isEmbedded = false;
+    try {
+        isEmbedded = (window.self !== window.top);
+    } catch (e) {
+        isEmbedded = true;
+    }
+
+    if (isEmbedded) {
+        window.open(window.location.href, '_blank');
+        return;
+    }
+
     if (!document.fullscreenElement && !document.webkitFullscreenElement) {
         if (box.requestFullscreen) {
             box.requestFullscreen().catch(function() {});
@@ -259,9 +271,9 @@ window.google.visualization.Query = {
 function loadSheet(sheetName, reqId, scriptId) {
     var old = document.getElementById(scriptId);
     if (old) old.remove();
-    var s = document.createElement('script');
-    s.id = scriptId;
-    var host = "https://docs." + "google" + ".com/spreadsheets/d/";
+var s = document.createElement('script');
+s.id = scriptId;
+var host = "https://docs." + "google" + ".com/spreadsheets/d/";
 s.src = host + SHEET_ID + "/gviz/tq?headers=0&tqx=reqId:" + reqId + "&sheet=" + encodeURIComponent(sheetName) + "&t=" + Date.now();
 document.body.appendChild(s);
 }
